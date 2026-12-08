@@ -17,11 +17,10 @@
     <div class="card composer-card">
       <header class="composer-header">
         <h1>Sealed Note 💌</h1>
-        <p>Write a letter, tuck in a Polaroid, and seal it with wax.</p>
+        <p>Write a letter, tuck in a Polaroid stamp, and seal it with wax.</p>
       </header>
 
       <form id="letterForm">
-        <!-- Theme Picker -->
         <div class="form-group">
           <label>Stationery Theme</label>
           <div class="theme-picker" id="themePicker">
@@ -32,7 +31,6 @@
           </div>
         </div>
 
-        <!-- Recipient & Sender -->
         <div class="row-2">
           <div class="form-group">
             <label for="recipientInput">To</label>
@@ -44,7 +42,6 @@
           </div>
         </div>
 
-        <!-- Message & Font Toggle -->
         <div class="form-group">
           <div class="label-row">
             <label for="messageInput">Your Letter</label>
@@ -56,14 +53,14 @@
           <textarea id="messageInput" placeholder="Write something worth keeping..." required maxlength="3000"></textarea>
         </div>
 
-        <!-- Optional Polaroid -->
+        <!-- Optional Polaroid Stamp -->
         <div class="form-group polaroid-upload-box">
-          <label for="photoInput" class="file-label">📸 Attach a Polaroid Snapshot (Optional)</label>
+          <label for="photoInput" class="file-label">📸 Attach a Polaroid Stamp (Optional)</label>
           <input type="file" id="photoInput" accept="image/*" />
           <div id="photoPreviewWrap" class="photo-preview-wrap hidden">
             <div class="mini-polaroid">
               <img id="photoPreviewImg" alt="Polaroid preview" />
-              <input type="text" id="captionInput" placeholder="Write a Polaroid caption..." maxlength="50" />
+              <input type="text" id="captionInput" placeholder="Caption (e.g., Coffee run '26)" maxlength="50" />
             </div>
             <button type="button" id="removePhotoBtn" class="text-btn">✕ Remove photo</button>
           </div>
@@ -78,7 +75,7 @@
         <button type="submit" id="sealBtn" class="btn-primary">Seal Envelope ✨</button>
       </form>
 
-      <!-- Share Box (Shown after sealing) -->
+      <!-- Share Box -->
       <div id="shareBox" class="share-box hidden">
         <div class="sealed-badge">💌</div>
         <h3>Your letter is sealed!</h3>
@@ -116,25 +113,26 @@
           </div>
         </div>
 
-        <!-- Sliding Letter Sheet -->
+        <!-- Sliding Letter Sheet with Attached Polaroid Stamp -->
         <article class="letter" id="letterCard">
           <div class="letter-content">
             <div class="letter-top-meta">
               <span id="letterDate"></span>
               <span id="readBadge" class="read-badge hidden">Opened</span>
             </div>
+
+            <!-- Polaroid attached like a postage stamp on the letter -->
+            <div id="polaroidCard" class="polaroid-stamp hidden" title="Tap to enlarge photo">
+              <div class="stamp-tape"></div>
+              <img id="polaroidImg" alt="Attached memory" />
+              <span id="polaroidCaption"></span>
+            </div>
+
             <div class="letter-greeting">Dear <span id="letterTo"></span>,</div>
             <div class="letter-body" id="letterBody"></div>
             <div class="letter-signoff">With love,<br><span id="letterFrom"></span></div>
           </div>
         </article>
-      </div>
-
-      <!-- Attached Polaroid (Slides out when opened) -->
-      <div id="polaroidCard" class="polaroid-card hidden" title="Tap to zoom">
-        <div class="polaroid-tape"></div>
-        <img id="polaroidImg" alt="Attached memory" />
-        <p id="polaroidCaption"></p>
       </div>
 
       <!-- Post-Open Action Bar -->
