@@ -15,7 +15,6 @@ body[data-theme="blush"] {
   --text-muted: #8c6d71;
   --accent: #d9778b;
   --accent-hover: #c25f74;
-  --particles: "❤", "🌸", "✨", "💌";
 }
 
 body[data-theme="sage"] {
@@ -33,7 +32,6 @@ body[data-theme="sage"] {
   --text-muted: #687a67;
   --accent: #6c8f6a;
   --accent-hover: #567654;
-  --particles: "🌿", "🌼", "✨", "🍃";
 }
 
 body[data-theme="midnight"] {
@@ -51,7 +49,6 @@ body[data-theme="midnight"] {
   --text-muted: #a6b0cf;
   --accent: #e0b24c;
   --accent-hover: #c99b36;
-  --particles: "✨", "⭐", "🌙", "💫";
 }
 
 body[data-theme="vintage"] {
@@ -62,7 +59,6 @@ body[data-theme="vintage"] {
   --env-flap: #dfd1bd;
   --env-front: #ede4d5;
   --env-front-shade: #e2d6c3;
-  --wax-color: #8a2be2;
   --wax-color: #8b2635;
   --paper-bg: #fbf7ee;
   --paper-line: #e8decb;
@@ -70,7 +66,6 @@ body[data-theme="vintage"] {
   --text-muted: #7d6b58;
   --accent: #9c5a3c;
   --accent-hover: #80462c;
-  --particles: "🕯️", "📜", "✨", "🍂";
 }
 
 /* ==================== RESET & LAYOUT ==================== */
@@ -198,7 +193,6 @@ textarea {
   line-height: 1.6;
 }
 
-/* Theme Picker Pills */
 .theme-picker {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -224,7 +218,6 @@ textarea {
   color: #fff;
 }
 
-/* Polaroid Upload Box */
 .polaroid-upload-box {
   padding: 12px;
   border-radius: 12px;
@@ -272,7 +265,6 @@ input[type="file"] {
   padding: 2px 4px;
 }
 
-/* Buttons */
 .btn-primary {
   width: 100%;
   padding: 12px 18px;
@@ -326,7 +318,6 @@ input[type="file"] {
   cursor: pointer;
 }
 
-/* Share Box */
 .share-box {
   text-align: center;
   padding: 10px 4px;
@@ -370,7 +361,7 @@ input[type="file"] {
   align-items: center;
 }
 
-/* ==================== ENVELOPE VIEWER ==================== */
+/* ==================== ENVELOPE VIEWER (VIEWPORT SAFE) ==================== */
 .status-msg {
   text-align: center;
   font-size: 1rem;
@@ -383,10 +374,11 @@ input[type="file"] {
   flex-direction: column;
   align-items: center;
   width: 100%;
+  padding-top: 10px;
 }
 
 .hint {
-  margin-bottom: 28px;
+  margin-bottom: 24px;
   font-size: 0.92rem;
   color: var(--text-muted);
   transition: opacity 0.3s ease;
@@ -400,11 +392,17 @@ input[type="file"] {
   border-radius: 0 0 14px 14px;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
   cursor: pointer;
-  transition: transform 0.3s ease;
+  transition: transform 0.65s cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
 .envelope-wrapper:hover:not(.open) {
   transform: translateY(-4px);
+}
+
+/* Shift envelope down on open so the letter stays centered inside the viewport */
+.envelope-wrapper.open {
+  transform: translateY(115px);
+  cursor: default;
 }
 
 .flap {
@@ -417,7 +415,7 @@ input[type="file"] {
   border-right: 160px solid transparent;
   border-top: 122px solid var(--env-flap);
   transform-origin: top;
-  transition: transform 0.6s ease 0.15s, z-index 0.2s ease 0.2s;
+  transition: transform 0.55s ease 0.1s, z-index 0.2s ease 0.2s;
   z-index: 4;
 }
 
@@ -475,7 +473,7 @@ input[type="file"] {
   color: #fff;
   font-size: 1.35rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 0 0 3px rgba(255, 255, 255, 0.18);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
 /* The Letter Sheet */
@@ -488,11 +486,11 @@ input[type="file"] {
   background: var(--paper-bg);
   color: #382e2f;
   border-radius: 10px;
-  padding: 24px 22px;
+  padding: 22px 20px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
   z-index: 2;
-  transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
-  overflow-y: auto;
+  transition: all 0.65s cubic-bezier(0.34, 1.4, 0.64, 1);
+  overflow: hidden;
 }
 
 .letter::before {
@@ -508,12 +506,13 @@ input[type="file"] {
   position: relative;
   z-index: 1;
   opacity: 0;
-  transition: opacity 0.45s ease 0.45s;
+  transition: opacity 0.4s ease 0.4s;
 }
 
 .letter-top-meta {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   font-size: 0.74rem;
   color: #8c7b7d;
   margin-bottom: 10px;
@@ -525,17 +524,69 @@ input[type="file"] {
   border-radius: 999px;
 }
 
+/* ==================== POLAROID ATTACHED LIKE A STAMP ==================== */
+.polaroid-stamp {
+  float: right;
+  width: 96px;
+  background: #fff;
+  padding: 5px 5px 8px;
+  margin: 2px 0 8px 12px;
+  border-radius: 3px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  transform: rotate(3.5deg);
+  cursor: zoom-in;
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.polaroid-stamp:hover {
+  transform: rotate(0deg) scale(1.06);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.stamp-tape {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 36px;
+  height: 12px;
+  background: rgba(245, 224, 185, 0.85);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.polaroid-stamp img {
+  width: 100%;
+  height: 78px;
+  object-fit: cover;
+  display: block;
+  border-radius: 2px;
+}
+
+.polaroid-stamp span {
+  display: block;
+  font-family: 'Caveat', cursive;
+  font-size: 0.85rem;
+  line-height: 1.1;
+  color: #4a3b3c;
+  text-align: center;
+  margin-top: 4px;
+  word-break: break-word;
+}
+
+/* Letter Text */
 .letter-greeting {
   font-family: 'Caveat', cursive;
-  font-size: 1.75rem;
+  font-size: 1.7rem;
   font-weight: 700;
   color: var(--accent);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .letter-body {
   font-family: 'Caveat', cursive;
-  font-size: 1.32rem;
+  font-size: 1.3rem;
   line-height: 1.48;
   margin-bottom: 18px;
   white-space: pre-wrap;
@@ -544,22 +595,23 @@ input[type="file"] {
 
 .letter.serif-font .letter-body {
   font-family: 'Lora', serif;
-  font-size: 0.94rem;
-  line-height: 1.75;
+  font-size: 0.92rem;
+  line-height: 1.72;
 }
 
 .letter-signoff {
+  clear: both;
   font-family: 'Caveat', cursive;
-  font-size: 1.55rem;
+  font-size: 1.5rem;
   text-align: right;
   color: #382e2f;
 }
 
-/* OPEN ENVELOPE STATE */
+/* OPEN ENVELOPE STATE — Stays safely inside viewport */
 .envelope-wrapper.open .flap {
   transform: rotateX(180deg);
   z-index: 1;
-  transition: transform 0.5s ease, z-index 0.1s ease 0.25s;
+  transition: transform 0.45s ease, z-index 0.1s ease 0.2s;
 }
 
 .envelope-wrapper.open .wax-seal {
@@ -570,11 +622,13 @@ input[type="file"] {
 
 .envelope-wrapper.open .letter {
   transform: translateY(-135px);
-  height: 360px;
-  width: 340px;
-  left: -10px;
+  height: min(390px, 64vh);
+  width: min(350px, 92vw);
+  left: 50%;
+  margin-left: calc(min(350px, 92vw) / -2);
   z-index: 6;
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.22);
+  overflow-y: auto;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.24);
   cursor: default;
 }
 
@@ -582,62 +636,9 @@ input[type="file"] {
   opacity: 1;
 }
 
-/* ==================== ATTACHED POLAROID ==================== */
-.polaroid-card {
-  margin-top: 165px;
-  background: #fff;
-  padding: 12px 12px 16px;
-  border-radius: 4px;
-  width: 230px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
-  transform: rotate(3deg) scale(0.95);
-  opacity: 0;
-  pointer-events: none;
-  cursor: pointer;
-  transition: all 0.55s ease 0.4s;
-  position: relative;
-}
-
-.polaroid-card.revealed {
-  opacity: 1;
-  pointer-events: auto;
-  transform: rotate(2.5deg) scale(1);
-}
-
-.polaroid-card:hover {
-  transform: rotate(0deg) scale(1.03);
-}
-
-.polaroid-tape {
-  position: absolute;
-  top: -10px;
-  left: 50%;
-  transform: translateX(-50%) rotate(-2deg);
-  width: 70px;
-  height: 20px;
-  background: rgba(255, 248, 220, 0.78);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
-.polaroid-card img {
-  width: 100%;
-  height: 185px;
-  object-fit: cover;
-  border-radius: 2px;
-  display: block;
-}
-
-.polaroid-card p {
-  font-family: 'Caveat', cursive;
-  font-size: 1.25rem;
-  color: #3d3334;
-  text-align: center;
-  margin-top: 8px;
-}
-
-/* Viewer Controls */
+/* Viewer Controls (Positioned cleanly below shifted envelope) */
 .viewer-controls {
-  margin-top: 165px;
+  margin-top: 135px;
   width: 100%;
   max-width: 320px;
   display: flex;
@@ -646,10 +647,6 @@ input[type="file"] {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.4s ease 0.35s;
-}
-
-.polaroid-card.revealed + .viewer-controls {
-  margin-top: 22px;
 }
 
 .viewer-controls.visible {
@@ -746,7 +743,6 @@ input[type="file"] {
   margin: 12px 0;
 }
 
-/* Floating Particles */
 .particle {
   position: fixed;
   bottom: -24px;
