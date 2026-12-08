@@ -77,6 +77,7 @@ body[data-theme="vintage"] {
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   background-color: var(--bg-color);
   background-image: radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
   background-size: 26px 26px;
@@ -85,7 +86,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px 16px;
+  padding: 20px 16px;
   transition: background-color 0.4s ease, color 0.4s ease;
   overflow-x: hidden;
 }
@@ -293,7 +294,7 @@ input[type="file"] {
   padding: 8px 16px;
   border-radius: 999px;
   border: 1.5px solid var(--accent);
-  background: transparent;
+  background: var(--card-bg);
   color: var(--text-main);
   font-family: 'Quicksand', sans-serif;
   font-size: 0.82rem;
@@ -304,7 +305,7 @@ input[type="file"] {
 }
 
 .btn-outline:hover {
-  background: rgba(255, 255, 255, 0.25);
+  opacity: 0.9;
 }
 
 .text-btn {
@@ -361,7 +362,7 @@ input[type="file"] {
   align-items: center;
 }
 
-/* ==================== ENVELOPE VIEWER (VIEWPORT SAFE) ==================== */
+/* ==================== ENVELOPE VIEWER ==================== */
 .status-msg {
   text-align: center;
   font-size: 1rem;
@@ -374,7 +375,6 @@ input[type="file"] {
   flex-direction: column;
   align-items: center;
   width: 100%;
-  padding-top: 10px;
 }
 
 .hint {
@@ -392,16 +392,16 @@ input[type="file"] {
   border-radius: 0 0 14px 14px;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
   cursor: pointer;
-  transition: transform 0.65s cubic-bezier(0.34, 1.4, 0.64, 1);
+  transition: transform 0.6s ease, opacity 0.4s ease;
 }
 
 .envelope-wrapper:hover:not(.open) {
   transform: translateY(-4px);
 }
 
-/* Shift envelope down on open so the letter stays centered inside the viewport */
+/* Tuck envelope neatly down out of the way when open */
 .envelope-wrapper.open {
-  transform: translateY(115px);
+  transform: translateY(150px) scale(0.92);
   cursor: default;
 }
 
@@ -415,7 +415,7 @@ input[type="file"] {
   border-right: 160px solid transparent;
   border-top: 122px solid var(--env-flap);
   transform-origin: top;
-  transition: transform 0.55s ease 0.1s, z-index 0.2s ease 0.2s;
+  transition: transform 0.5s ease 0.1s, z-index 0.2s ease 0.2s;
   z-index: 4;
 }
 
@@ -476,7 +476,7 @@ input[type="file"] {
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
-/* The Letter Sheet */
+/* The Letter Sheet (Closed inside envelope) */
 .letter {
   position: absolute;
   bottom: 12px;
@@ -485,12 +485,12 @@ input[type="file"] {
   height: 190px;
   background: var(--paper-bg);
   color: #382e2f;
-  border-radius: 10px;
-  padding: 22px 20px;
+  border-radius: 12px;
+  padding: 24px 22px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
   z-index: 2;
-  transition: all 0.65s cubic-bezier(0.34, 1.4, 0.64, 1);
   overflow: hidden;
+  transition: opacity 0.35s ease;
 }
 
 .letter::before {
@@ -506,7 +506,7 @@ input[type="file"] {
   position: relative;
   z-index: 1;
   opacity: 0;
-  transition: opacity 0.4s ease 0.4s;
+  transition: opacity 0.4s ease 0.25s;
 }
 
 .letter-top-meta {
@@ -527,7 +527,7 @@ input[type="file"] {
 /* ==================== POLAROID ATTACHED LIKE A STAMP ==================== */
 .polaroid-stamp {
   float: right;
-  width: 96px;
+  width: 98px;
   background: #fff;
   padding: 5px 5px 8px;
   margin: 2px 0 8px 12px;
@@ -558,7 +558,7 @@ input[type="file"] {
 
 .polaroid-stamp img {
   width: 100%;
-  height: 78px;
+  height: 80px;
   object-fit: cover;
   display: block;
   border-radius: 2px;
@@ -578,7 +578,7 @@ input[type="file"] {
 /* Letter Text */
 .letter-greeting {
   font-family: 'Caveat', cursive;
-  font-size: 1.7rem;
+  font-size: 1.75rem;
   font-weight: 700;
   color: var(--accent);
   margin-bottom: 8px;
@@ -586,7 +586,7 @@ input[type="file"] {
 
 .letter-body {
   font-family: 'Caveat', cursive;
-  font-size: 1.3rem;
+  font-size: 1.32rem;
   line-height: 1.48;
   margin-bottom: 18px;
   white-space: pre-wrap;
@@ -595,19 +595,19 @@ input[type="file"] {
 
 .letter.serif-font .letter-body {
   font-family: 'Lora', serif;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   line-height: 1.72;
 }
 
 .letter-signoff {
   clear: both;
   font-family: 'Caveat', cursive;
-  font-size: 1.5rem;
+  font-size: 1.55rem;
   text-align: right;
   color: #382e2f;
 }
 
-/* OPEN ENVELOPE STATE — Stays safely inside viewport */
+/* ==================== OPEN LETTER (CENTERED IN VIEWPORT) ==================== */
 .envelope-wrapper.open .flap {
   transform: rotateX(180deg);
   z-index: 1;
@@ -621,32 +621,49 @@ input[type="file"] {
 }
 
 .envelope-wrapper.open .letter {
-  transform: translateY(-135px);
-  height: min(390px, 64vh);
-  width: min(350px, 92vw);
+  position: fixed;
+  top: 44%;
   left: 50%;
-  margin-left: calc(min(350px, 92vw) / -2);
-  z-index: 6;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  width: min(390px, 92vw);
+  height: min(440px, 66dvh);
+  z-index: 20;
   overflow-y: auto;
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
   cursor: default;
+  animation: letterPopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes letterPopIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -25%) scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
 }
 
 .envelope-wrapper.open .letter-content {
   opacity: 1;
 }
 
-/* Viewer Controls (Positioned cleanly below shifted envelope) */
+/* Viewer Controls (Pinned neatly at bottom of screen when open) */
 .viewer-controls {
-  margin-top: 135px;
-  width: 100%;
-  max-width: 320px;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(340px, 90vw);
   display: flex;
   flex-direction: column;
   gap: 10px;
+  z-index: 25;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.4s ease 0.35s;
+  transition: opacity 0.4s ease 0.3s;
 }
 
 .viewer-controls.visible {
