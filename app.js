@@ -221,7 +221,6 @@ async function showViewer(id) {
 
   // Reset envelope closed state
   envelope.classList.remove("open");
-  polaroidCard.classList.remove("revealed");
   viewerControls.classList.remove("visible");
   hintText.style.opacity = "1";
 
@@ -264,7 +263,7 @@ async function showViewer(id) {
     document.getElementById("readBadge").classList.add("hidden");
   }
 
-  // Polaroid setup
+  // Polaroid stamp setup
   if (data.photo_url) {
     polaroidCard.classList.remove("hidden");
     document.getElementById("polaroidImg").src = data.photo_url;
@@ -308,10 +307,6 @@ async function openEnvelope() {
   hintText.style.opacity = "0";
   viewerControls.classList.add("visible");
   spawnParticles();
-
-  if (currentLetter && currentLetter.photo_url) {
-    polaroidCard.classList.add("revealed");
-  }
 
   // Mark as opened in Supabase if first time
   if (currentLetter && !currentLetter.opened_at) {
@@ -360,7 +355,6 @@ document.getElementById("cancelPinBtn").addEventListener("click", () => {
 // Fold letter back
 document.getElementById("foldBtn").addEventListener("click", () => {
   envelope.classList.remove("open");
-  polaroidCard.classList.remove("revealed");
   viewerControls.classList.remove("visible");
   hintText.style.opacity = "1";
 });
